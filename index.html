@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>廖启佳 | AI赋能金融银行业 — 战略洞察</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ 变量 ═══════════════════════════════════════════════════════ */
+:root {
+  --navy:  #0C2D57;
+  --navy2: #1A4A8A;
+  --blue:  #1068B0;
+  --blue2: #3A8BD4;
+  --sky:   #EBF4FC;
+  --red:   #C0392B;
+  --green: #1A7A4A;
+  --amber: #D4820A;
+  --gold:  #F5C842;
+  --k1:    #1A1A2E;
+  --k2:    #3D4B5C;
+  --k3:    #6B7A8D;
+  --k4:    #B8C4D0;
+  --k5:    #EDF1F5;
+  --white: #FFFFFF;
+  --rule:  #D0DBE8;
+  --serif: 'Noto Serif SC', serif;
+  --sans:  'Noto Sans SC', sans-serif;
+}
+
+/* ═══ 基础 ═══════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: var(--sans); color: var(--k1); background: #c8d4e0; }
+ul { list-style: none; }
+::selection { background: var(--navy); color: white; }
+
+/* ═══ 顶部导航 ════════════════════════════════════════════════════ */
+#header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 46px; background: var(--navy);
+  display: flex; align-items: center;
+  z-index: 200; gap: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.h-brand {
+  padding: 0 1.5rem;
+  font-family: var(--serif);
+  font-size: 0.8rem; font-weight: 700;
+  color: white; white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.12);
+  height: 100%; display: flex; align-items: center;
+  letter-spacing: 0.04em;
+}
+.h-brand span { color: var(--gold); margin-left: 0.3rem; }
+.h-tabs { display: flex; flex: 1; height: 100%; overflow-x: auto; }
+.h-tabs::-webkit-scrollbar { display: none; }
+.htab {
+  height: 100%;
+  display: flex; align-items: center;
+  padding: 0 1rem;
+  font-size: 0.68rem; letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.52);
+  cursor: pointer; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.htab:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.06); }
+.htab.active { color: white; border-bottom-color: var(--gold); background: rgba(255,255,255,0.1); }
+.h-num {
+  padding: 0 1.5rem;
+  font-size: 0.68rem; color: rgba(255,255,255,0.35);
+  white-space: nowrap; border-left: 1px solid rgba(255,255,255,0.12);
+  height: 100%; display: flex; align-items: center;
+}
+
+/* ═══ 底部工具栏 ══════════════════════════════════════════════════ */
+#footer {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 38px; background: var(--white);
+  border-top: 1px solid var(--rule);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem; z-index: 200;
+}
+.f-left {
+  font-size: 0.62rem; color: var(--k3);
+  letter-spacing: 0.04em;
+}
+.f-dots { display: flex; gap: 5px; align-items: center; }
+.dot {
+  width: 6px; height: 6px; border-radius: 3px;
+  background: var(--k4); cursor: pointer;
+  transition: all 0.25s;
+}
+.dot.active { width: 22px; background: var(--navy); }
+.f-nav { display: flex; gap: 6px; }
+.nbtn {
+  width: 28px; height: 26px;
+  border: 1px solid var(--rule); background: white;
+  cursor: pointer; font-size: 0.75rem; color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.nbtn:hover { background: var(--navy); color: white; border-color: var(--navy); }
+.nbtn:disabled { opacity: 0.3; cursor: default; }
+
+/* ═══ 幻灯片容器 ══════════════════════════════════════════════════ */
+#main {
+  position: fixed;
+  top: 46px; bottom: 38px;
+  left: 0; right: 0;
+}
+.slide {
+  position: absolute; inset: 0;
+  background: var(--white);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.32s ease;
+  overflow-y: auto; overflow-x: hidden;
+}
+.slide.active { opacity: 1; pointer-events: all; }
+
+/* ═══ 幻灯片内容框架 ══════════════════════════════════════════════ */
+.sb { padding: 1.8rem 3rem 1.5rem; min-height: 100%; }
+.schapter {
+  font-size: 0.62rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 0.3rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.schapter::before {
+  content: ''; display: inline-block;
+  width: 18px; height: 2px; background: var(--blue);
+}
+.stitle {
+  font-family: var(--serif); font-size: 1.75rem;
+  font-weight: 700; color: var(--navy);
+  line-height: 1.2; margin-bottom: 0.35rem;
+}
+.sdesc {
+  font-size: 0.8rem; color: var(--k3);
+  line-height: 1.75; margin-bottom: 1.2rem;
+  max-width: 700px;
+}
+.sline { height: 1px; background: var(--rule); margin-bottom: 1.4rem; }
+
+/* ═══ 通用组件 ═══════════════════════════════════════════════════ */
+.badge {
+  display: inline-block; padding: 0.18rem 0.55rem;
+  font-size: 0.62rem; font-weight: 700;
+  border-radius: 2px; letter-spacing: 0.04em;
+}
+.badge-red { background: #FDECEA; color: var(--red); }
+.badge-blue { background: var(--sky); color: var(--blue); }
+.badge-navy { background: var(--navy); color: white; }
+.badge-green { background: #E8F5EE; color: var(--green); }
+.badge-amber { background: #FEF3E2; color: var(--amber); }
+
+.highlight-bar {
+  background: var(--navy); color: white;
+  padding: 0.65rem 1.1rem; font-size: 0.8rem;
+  line-height: 1.6; margin-bottom: 1.2rem;
+}
+.highlight-bar strong { color: var(--gold); }
+
+/* ═══ SLIDE 1 — 封面 ══════════════════════════════════════════════ */
+#s0 { background: var(--navy); }
+.cover-body {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.cover-left {
+  padding: 3rem;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.cover-tag {
+  font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.cover-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+.cover-name {
+  font-family: var(--serif); font-size: 3.2rem; font-weight: 700;
+  color: white; line-height: 1.1; margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.cover-inst {
+  font-size: 0.9rem; color: rgba(255,255,255,0.55);
+  margin-bottom: 2rem; letter-spacing: 0.04em;
+}
+.cover-headline {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
+  color: white; line-height: 1.6; margin-bottom: 2rem;
+  padding-left: 1.2rem;
+  border-left: 3px solid var(--gold);
+}
+.cover-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cpill {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.72rem; color: rgba(255,255,255,0.7);
+  letter-spacing: 0.04em;
+}
+.cover-right {
+  padding: 3rem;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 1rem;
+}
+.cover-kpi-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.ckpi {
+  padding: 1.5rem 1.2rem;
+  background: rgba(255,255,255,0.04);
+}
+.ckpi-val {
+  font-family: var(--serif); font-size: 2.2rem;
+  font-weight: 700; color: var(--gold); line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.ckpi-label {
+  font-size: 0.7rem; color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em; line-height: 1.5;
+}
+.cover-bottom {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.7rem; color: rgba(255,255,255,0.35);
+  letter-spacing: 0.08em;
+}
+
+/* ═══ SLIDE 2 — 分析框架 ══════════════════════════════════════════ */
+.logic-chain {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-bottom: 1.5rem;
+}
+.lc-step {
+  border: 2px solid var(--navy);
+  margin-right: -2px;
+  padding: 1.4rem 1.2rem;
+  background: white;
+  position: relative; z-index: 1;
+}
+.lc-step:hover { background: var(--sky); z-index: 2; }
+.lc-num {
+  font-family: var(--serif); font-size: 2.2rem;
+  font-weight: 700; color: var(--rule); line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.lc-title {
+  font-family: var(--serif); font-size: 1rem;
+  font-weight: 700; color: var(--navy);
+  margin-bottom: 0.6rem;
+}
+.lc-body { font-size: 0.76rem; color: var(--k2); line-height: 1.75; }
+.lc-arrow {
+  position: absolute; right: -18px; top: 50%;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 16px solid var(--navy);
+  z-index: 3;
+}
+
+.pyramid-wrap {
+  display: flex; gap: 2rem;
+  align-items: flex-start;
+}
+.pyramid {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.pyr-level {
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 600; font-size: 0.8rem;
+  text-align: center; line-height: 1.4;
+  clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+}
+.pyramid-legend {
+  flex: 1;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.pl-row {
+  display: flex; align-items: center;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.7rem 1rem; gap: 1rem;
+}
+.pl-row:last-child { border-bottom: none; }
+.pl-dot {
+  width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0;
+}
+.pl-text { font-size: 0.78rem; color: var(--k2); line-height: 1.5; }
+.pl-text strong { color: var(--navy); display: block; }
+
+/* ═══ SLIDE 3 — 波特价值链 ════════════════════════════════════════ */
+.vc-wrapper {
+  position: relative;
+}
+.vc-labels-row {
+  display: flex; margin-bottom: 2px;
+}
+.vc-label-support {
+  writing-mode: horizontal-tb;
+  background: var(--k5); border: 1px solid var(--rule);
+  font-size: 0.62rem; font-weight: 700; color: var(--k3);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 0.6rem; text-align: center; flex: 1;
+}
+.vc-label-margin {
+  background: var(--k5); border: 1px solid var(--rule);
+  font-size: 0.62rem; font-weight: 700; color: var(--k3);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 0.5rem; text-align: center; width: 56px; margin-left: 2px;
+}
+.vc-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+}
+.vc-table td, .vc-table th { padding: 0; }
+
+.vc-sup-row { height: 56px; }
+.vc-sup-cell {
+  padding: 0.55rem 1rem;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.vc-sup-cell strong { font-size: 0.8rem; font-weight: 700; color: white; display: block; margin-bottom: 0.15rem; }
+.vc-sup-cell span { font-size: 0.67rem; color: rgba(255,255,255,0.6); }
+.vc-margin {
+  background: var(--navy);
+  width: 56px;
+  text-align: center;
+  vertical-align: middle;
+  font-family: var(--serif);
+  font-size: 0.85rem; font-weight: 700; color: white;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.2em;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.vc-pri-row { border-top: 3px solid var(--navy); }
+.vc-pri-cell {
+  width: 20%;
+  border: 1px solid var(--rule);
+  border-top: none;
+  vertical-align: top;
+  padding: 0;
+  transition: background 0.2s;
+}
+.vc-pri-cell:hover { background: var(--sky); }
+.vpc-head {
+  background: var(--navy); color: white;
+  padding: 0.6rem 0.8rem;
+  font-family: var(--serif); font-size: 0.85rem; font-weight: 700;
+  text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.vpc-items {
+  padding: 0.6rem 0.7rem;
+}
+.vpc-item {
+  font-size: 0.7rem; color: var(--k2);
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--k5);
+  line-height: 1.4;
+  display: flex; align-items: flex-start; gap: 0.35rem;
+}
+.vpc-item:last-child { border-bottom: none; }
+.vpc-item::before { content: '›'; color: var(--blue); flex-shrink: 0; }
+.vpc-metric {
+  margin: 0.5rem 0.7rem 0.6rem;
+  padding: 0.3rem 0.5rem;
+  background: #FDECEA; color: var(--red);
+  font-size: 0.65rem; font-weight: 700;
+  text-align: center; letter-spacing: 0.04em;
+}
+.vc-flow-arrow {
+  text-align: center; padding: 0.3rem 0;
+  font-size: 0.65rem; color: var(--k3);
+  letter-spacing: 0.05em; background: var(--k5);
+  border: 1px solid var(--rule); border-top: none;
+  font-weight: 500;
+}
+
+/* ═══ SLIDE 4 — 全球标杆 ══════════════════════════════════════════ */
+.bench-grid {
+  display: grid;
+  grid-template-columns: 140px repeat(3, 1fr);
+  border: 1px solid var(--rule);
+  border-collapse: collapse;
+}
+.bg-hrow { display: contents; }
+.bg-cell {
+  padding: 0.8rem 1rem;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.78rem; color: var(--k2);
+  line-height: 1.65; vertical-align: top;
+}
+.bg-cell:last-child { border-right: none; }
+.bg-dim {
+  padding: 0.8rem 1rem;
+  background: var(--k5); color: var(--k3);
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center;
+}
+.bg-header {
+  background: var(--navy); color: white;
+  padding: 1rem; text-align: center;
+  font-family: var(--serif); font-size: 0.95rem; font-weight: 700;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid var(--rule);
+}
+.bg-header small {
+  display: block; font-family: var(--sans);
+  font-size: 0.65rem; font-weight: 400; color: rgba(255,255,255,0.55);
+  margin-top: 0.25rem; letter-spacing: 0.06em;
+}
+.bg-metric {
+  font-weight: 700; color: var(--red); font-size: 0.85rem;
+  display: block; margin-top: 0.2rem;
+}
+.bg-dim-corner {
+  background: var(--navy); border-right: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ═══ SLIDE 5 — 漏斗分析 ══════════════════════════════════════════ */
+.funnel-layout {
+  display: grid; grid-template-columns: 1fr 340px;
+  gap: 2rem; align-items: center;
+}
+.funnel-vis {
+  display: flex; flex-direction: column; gap: 3px;
+  align-items: center;
+}
+.frow {
+  width: 100%; display: flex; align-items: center; gap: 1rem;
+}
+.ftrap {
+  height: 52px; display: flex; align-items: center;
+  justify-content: center; color: white;
+  font-family: var(--serif); font-weight: 700;
+  font-size: 0.85rem; text-align: center;
+  position: relative;
+}
+.fkpi {
+  font-size: 0.72rem; color: var(--k3);
+  min-width: 160px; line-height: 1.6;
+}
+.fkpi strong { display: block; color: var(--navy); font-size: 0.78rem; margin-bottom: 0.1rem; }
+
+.insight-cards {
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.ic {
+  border-left: 3px solid var(--navy);
+  padding: 0.8rem 1rem;
+  background: var(--k5);
+}
+.ic-title { font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+.ic-body { font-size: 0.72rem; color: var(--k2); line-height: 1.7; }
+
+/* ═══ SLIDE 6 — BCG矩阵 ══════════════════════════════════════════ */
+.bcg-layout {
+  display: grid; grid-template-columns: 1fr 280px; gap: 2rem;
+}
+.bcg-matrix {
+  position: relative;
+  border: 2px solid var(--k1);
+}
+.bcg-quadrants {
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 100%; position: absolute; inset: 0;
+}
+.bcg-q {
+  display: flex; flex-direction: column;
+  padding: 0.8rem 1rem;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em;
+}
+.bcg-q.q1 { background: #E8F5EE; color: var(--green); border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+.bcg-q.q2 { background: #EBF4FC; color: var(--blue); border-bottom: 1px solid var(--rule); }
+.bcg-q.q3 { background: #FEF3E2; color: var(--amber); border-right: 1px solid var(--rule); }
+.bcg-q.q4 { background: #FDECEA; color: var(--red); }
+.bcg-q-title { font-size: 0.75rem; font-weight: 700; margin-bottom: 0.3rem; }
+.bcg-q-sub { font-size: 0.63rem; opacity: 0.8; font-weight: 400; }
+
+.bcg-bubbles-layer {
+  position: absolute; inset: 30px;
+  pointer-events: none;
+}
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; font-weight: 700; color: white;
+  text-align: center; line-height: 1.25;
+  transform: translate(-50%, -50%);
+  pointer-events: all;
+  cursor: default; transition: transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.bubble:hover { transform: translate(-50%,-50%) scale(1.12); z-index: 5; }
+
+.bcg-axis-x {
+  position: absolute; bottom: -28px; left: 0; right: 0;
+  text-align: center; font-size: 0.65rem; font-weight: 700; color: var(--k1);
+  letter-spacing: 0.08em;
+}
+.bcg-axis-y {
+  position: absolute; left: -36px; top: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; color: var(--k1);
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  letter-spacing: 0.08em;
+}
+.bcg-arrow-x {
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 3px; background: linear-gradient(to right, var(--k4), var(--k1));
+}
+.bcg-arrow-y {
+  position: absolute; top: 0; bottom: 0; left: -4px;
+  width: 3px; background: linear-gradient(to top, var(--k4), var(--k1));
+}
+.bcg-wrap {
+  position: relative; padding-left: 44px; padding-bottom: 36px;
+  height: 400px;
+}
+.bcg-matrix-inner {
+  position: relative; height: 100%;
+  border: 2px solid var(--k1);
+}
+
+.bcg-legend {
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.bl-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--rule);
+  background: var(--k5);
+}
+.bl-dot {
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+}
+.bl-text { font-size: 0.72rem; line-height: 1.5; }
+.bl-text strong { display: block; font-size: 0.75rem; color: var(--navy); }
+.bl-text span { color: var(--k3); font-size: 0.65rem; }
+
+/* ═══ SLIDE 7 — 机遇与挑战 ════════════════════════════════════════ */
+.canvas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.canvas-col { background: white; padding: 1.2rem; }
+.canvas-col-head {
+  font-family: var(--serif); font-size: 0.95rem; font-weight: 700;
+  padding-bottom: 0.75rem; margin-bottom: 0.85rem;
+  border-bottom: 2px solid;
+}
+.canvas-col.challenge .canvas-col-head { color: var(--red); border-color: var(--red); }
+.canvas-col.insight { background: var(--navy); }
+.canvas-col.insight .canvas-col-head  { color: white; border-color: var(--gold); background: rgba(255,255,255,0.08); margin: -1.2rem -1.2rem 0.85rem; padding: 1.2rem 1.2rem 0.75rem; border-bottom: 2px solid var(--gold); }
+.canvas-col.opp .canvas-col-head { color: var(--green); border-color: var(--green); }
+
+.canvas-item { display: flex; gap: 0.7rem; margin-bottom: 1rem; align-items: flex-start; }
+.ci-num {
+  width: 22px; height: 22px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; border-radius: 50%;
+  margin-top: 0.1rem;
+}
+.challenge .ci-num { background: #FDECEA; color: var(--red); }
+.insight .ci-num { background: rgba(255,255,255,0.15); color: white; }
+.opp .ci-num { background: #E8F5EE; color: var(--green); }
+.ci-text h4 { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.2rem; color: var(--navy); }
+.insight .ci-text h4 { color: white; }
+.ci-text p { font-size: 0.72rem; color: var(--k2); line-height: 1.65; }
+.insight .ci-text p { color: rgba(255,255,255,0.7); }
+
+/* ═══ SLIDE 8 — 价值量化 ═════════════════════════════════════════ */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule); margin-bottom: 1.2rem;
+}
+.kpi-card {
+  background: white; padding: 1.2rem;
+}
+.kpi-label { font-size: 0.62rem; color: var(--k3); letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+.kpi-val {
+  font-family: var(--serif); font-size: 2rem;
+  font-weight: 700; line-height: 1; margin-bottom: 0.2rem;
+}
+.kpi-val.red { color: var(--red); }
+.kpi-val.green { color: var(--green); }
+.kpi-val.navy { color: var(--navy); }
+.kpi-val.amber { color: var(--amber); }
+.kpi-unit { font-size: 0.7rem; color: var(--k3); line-height: 1.4; }
+
+.quant-table {
+  width: 100%; border-collapse: collapse; font-size: 0.76rem;
+}
+.quant-table thead th {
+  background: var(--navy); color: white;
+  padding: 0.7rem 0.9rem; text-align: left;
+  font-weight: 600; font-size: 0.72rem;
+  letter-spacing: 0.04em; border-right: 1px solid rgba(255,255,255,0.1);
+}
+.quant-table thead th:last-child { border-right: none; }
+.quant-table tbody td {
+  padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule); vertical-align: top; color: var(--k2);
+  line-height: 1.55;
+}
+.quant-table tbody td:last-child { border-right: none; }
+.quant-table tbody tr:nth-child(even) td { background: var(--k5); }
+.quant-table tbody tr:hover td { background: var(--sky); }
+.qscenario { font-weight: 700; color: var(--navy); font-size: 0.8rem; }
+.qmetric { font-weight: 700; color: var(--red); }
+
+/* ═══ SLIDE 9 — 关于我 ════════════════════════════════════════════ */
+.about-grid {
+  display: grid; grid-template-columns: 280px 1fr;
+  gap: 2rem; align-items: start;
+}
+.about-card {
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.about-card-head {
+  background: var(--navy); color: white;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.about-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid var(--gold);
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: var(--gold);
+}
+.about-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem; }
+.about-role { font-size: 0.72rem; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; }
+.about-card-body { padding: 1.2rem; }
+.about-row {
+  display: flex; gap: 0.75rem; padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.75rem; align-items: flex-start;
+}
+.about-row:last-child { border-bottom: none; }
+.about-row-label {
+  color: var(--k3); font-size: 0.65rem; letter-spacing: 0.06em;
+  min-width: 52px; padding-top: 0.1rem;
+}
+.about-row-val { color: var(--k1); line-height: 1.6; flex: 1; }
+
+.skills-matrix {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.sm-cell { background: white; padding: 1rem; }
+.sm-head {
+  font-size: 0.7rem; font-weight: 700; color: var(--navy);
+  margin-bottom: 0.7rem; padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--navy);
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.sm-items { display: flex; flex-direction: column; gap: 0.5rem; }
+.sm-bar-row { display: flex; align-items: center; gap: 0.5rem; }
+.sm-bar-label { font-size: 0.65rem; color: var(--k2); min-width: 72px; letter-spacing: 0.02em; }
+.sm-bar-bg { flex: 1; height: 4px; background: var(--k5); border-radius: 2px; }
+.sm-bar-fill { height: 100%; border-radius: 2px; }
+.fill-n { background: var(--navy); }
+.fill-b { background: var(--blue2); }
+.fill-g { background: var(--green); }
+.sm-pct { font-size: 0.6rem; color: var(--k3); min-width: 28px; text-align: right; }
+
+.contact-row {
+  display: flex; gap: 0.75rem; margin-top: 1.2rem;
+}
+.cbtn {
+  flex: 1; padding: 0.7rem;
+  text-align: center; text-decoration: none;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em;
+  border: 1px solid var(--navy); color: var(--navy);
+  transition: all 0.18s; display: block;
+}
+.cbtn.primary { background: var(--navy); color: white; }
+.cbtn:hover { background: var(--navy); color: white; }
+
+</style>
+</head>
+<body>
+
+<!-- ═ 顶部导航 ═══════════════════════════════════════════════════ -->
+<div id="header">
+  <div class="h-brand">廖启佳<span>·</span>利物浦大学</div>
+  <div class="h-tabs" id="tabBar">
+    <div class="htab active" onclick="goTo(0)">01 封面</div>
+    <div class="htab" onclick="goTo(1)">02 分析框架</div>
+    <div class="htab" onclick="goTo(2)">03 AI价值链</div>
+    <div class="htab" onclick="goTo(3)">04 全球标杆</div>
+    <div class="htab" onclick="goTo(4)">05 漏斗分析</div>
+    <div class="htab" onclick="goTo(5)">06 中国诊断</div>
+    <div class="htab" onclick="goTo(6)">07 机遇挑战</div>
+    <div class="htab" onclick="goTo(7)">08 价值量化</div>
+  </div>
+  <div class="h-num" id="hnum">1 / 9</div>
+</div>
+
+<!-- ═ 幻灯片主体 ════════════════════════════════════════════════ -->
+<div id="main">
+
+<!-- ══ S1 封面 ══════════════════════════════════════════════════ -->
+<div class="slide active" id="s0">
+  <div class="cover-body">
+    <div class="cover-left">
+      <div class="cover-tag">AI × 金融银行业 · 战略洞察报告</div>
+      <div class="cover-name">廖启佳</div>
+      <div class="cover-inst">市场营销博士研究生 &nbsp;·&nbsp; University of Liverpool</div>
+      <div class="cover-headline">
+        AI赋能金融银行业：<br>从全球标杆实践到<br>中国市场落地路径
+      </div>
+      <div class="cover-pills">
+        <span class="cpill">机器学习 · ML</span>
+        <span class="cpill">深度学习 · DL</span>
+        <span class="cpill">多模态数据融合</span>
+        <span class="cpill">自然语言处理</span>
+        <span class="cpill">营销科学</span>
+        <span class="cpill">因果推断</span>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="cover-kpi-grid">
+        <div class="ckpi">
+          <div class="ckpi-val">$20亿</div>
+          <div class="ckpi-label">摩根大通年度<br>AI技术投入</div>
+        </div>
+        <div class="ckpi">
+          <div class="ckpi-val">300×</div>
+          <div class="ckpi-label">美国银行欺诈<br>检测效率提升</div>
+        </div>
+        <div class="ckpi">
+          <div class="ckpi-val">0.894</div>
+          <div class="ckpi-label">AutoGluon信贷<br>违约AUC得分</div>
+        </div>
+        <div class="ckpi">
+          <div class="ckpi-val">50%</div>
+          <div class="ckpi-label">AI合规流程<br>周期缩短</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem">
+        <div style="font-size:0.72rem;color:rgba(255,255,255,0.35);letter-spacing:0.04em;margin-bottom:0.75rem;text-transform:uppercase;">核心研究框架</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="background:rgba(255,255,255,0.08);padding:0.6rem 1rem;font-size:0.75rem;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:0.75rem;"><span style="color:#F5C842;font-weight:700;min-width:16px;">①</span>银行业全价值链 AI 部署全景（波特分析）</div>
+          <div style="background:rgba(255,255,255,0.08);padding:0.6rem 1rem;font-size:0.75rem;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:0.75rem;"><span style="color:#F5C842;font-weight:700;min-width:16px;">②</span>全球头部机构标杆案例对比分析</div>
+          <div style="background:rgba(255,255,255,0.08);padding:0.6rem 1rem;font-size:0.75rem;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:0.75rem;"><span style="color:#F5C842;font-weight:700;min-width:16px;">③</span>全球→中国漏斗：可借鉴经验与本土适配</div>
+          <div style="background:rgba(255,255,255,0.08);padding:0.6rem 1rem;font-size:0.75rem;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:0.75rem;"><span style="color:#F5C842;font-weight:700;min-width:16px;">④</span>中国银行业 AI 机遇诊断与可量化价值</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom">© 廖启佳 · University of Liverpool · 仅供学术与职业展示用途</div>
+</div>
+
+<!-- ══ S2 分析框架 ══════════════════════════════════════════════ -->
+<div class="slide" id="s1">
+  <div class="sb">
+    <div class="schapter">分析框架</div>
+    <div class="stitle">本报告的核心思考逻辑</div>
+    <div class="sdesc">采用"大势研判 → 全球标杆 → 中国诊断 → 落地价值"四段式逻辑框架，遵循麦肯锡MECE原则，确保分析完整、无遗漏、可执行。</div>
+    <div class="sline"></div>
+
+    <div class="highlight-bar" style="margin-bottom:1.5rem">
+      <strong>核心论点：</strong>中国银行业具备世界级的数据资产，但在场景定义、平台建设与价值量化方面存在系统性差距——这正是AI从业者的核心价值所在。
+    </div>
+
+    <div class="logic-chain" style="margin-bottom:2rem">
+      <div class="lc-step">
+        <div class="lc-num">01</div>
+        <div class="lc-title">大势研判</div>
+        <div class="lc-body">
+          全球银行业AI投入年均增长35%，头部机构将AI定义为"操作系统"而非工具。不跟进即被动落后。
+        </div>
+        <div class="lc-arrow"></div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-num">02</div>
+        <div class="lc-title">全球标杆</div>
+        <div class="lc-body">
+          摩根大通、美国银行、彭博已形成成熟的AI工作流，提供可量化成果与可复制蓝图。
+        </div>
+        <div class="lc-arrow"></div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-num">03</div>
+        <div class="lc-title">中国诊断</div>
+        <div class="lc-body">
+          中国银行业数据密度全球领先，但存在孤岛化、场景不清、可解释性缺失等结构性障碍。
+        </div>
+        <div class="lc-arrow"></div>
+      </div>
+      <div class="lc-step">
+        <div class="lc-num">04</div>
+        <div class="lc-title">落地价值</div>
+        <div class="lc-body">
+          从不良贷款率下降到合规成本压缩，AI创造的价值可量化、可归因、可追溯。
+        </div>
+      </div>
+    </div>
+
+    <div class="pyramid-wrap">
+      <div class="pyramid" style="max-width:360px">
+        <div style="font-size:0.65rem;color:var(--k3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.5rem;">AI在银行的价值层级（金字塔结构）</div>
+        <div class="pyr-level" style="background:var(--navy);width:50%;height:48px;font-size:0.8rem;">战略竞争壁垒</div>
+        <div class="pyr-level" style="background:var(--navy2);width:65%;height:48px;font-size:0.78rem;">业务流程再造</div>
+        <div class="pyr-level" style="background:var(--blue);width:80%;height:48px;font-size:0.78rem;">风控精度提升</div>
+        <div class="pyr-level" style="background:var(--blue2);width:95%;height:48px;font-size:0.78rem;">运营降本增效</div>
+        <div class="pyr-level" style="background:var(--k4);width:100%;height:48px;color:var(--k1);font-size:0.78rem;">数据基础设施建设</div>
+      </div>
+      <div class="pyramid-legend">
+        <div class="pl-row">
+          <div class="pl-dot" style="background:var(--navy)"></div>
+          <div class="pl-text"><strong>战略竞争壁垒</strong>头部银行以AI构建护城河，客户黏性、定价权与风险定价能力形成差异化竞争优势。</div>
+        </div>
+        <div class="pl-row">
+          <div class="pl-dot" style="background:var(--navy2)"></div>
+          <div class="pl-text"><strong>业务流程再造</strong>AI重构信贷审批、营销响应、合规监测等核心流程，而非仅仅优化局部环节。</div>
+        </div>
+        <div class="pl-row">
+          <div class="pl-dot" style="background:var(--blue)"></div>
+          <div class="pl-text"><strong>风控精度提升</strong>机器学习模型将信用违约AUC从传统0.72提升至0.894，直接压降不良贷款率。</div>
+        </div>
+        <div class="pl-row">
+          <div class="pl-dot" style="background:var(--blue2)"></div>
+          <div class="pl-text"><strong>运营降本增效</strong>智能客服、合同审查、报表生成等自动化场景节省大量人力成本。</div>
+        </div>
+        <div class="pl-row">
+          <div class="pl-dot" style="background:var(--k4)"></div>
+          <div class="pl-text"><strong>数据基础设施</strong>高质量特征工程与统一数据湖是一切AI应用的前提，也是最常被忽视的瓶颈。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S3 波特价值链 ══════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <div class="sb">
+    <div class="schapter">波特价值链分析</div>
+    <div class="stitle">银行业AI全价值链部署图谱</div>
+    <div class="sdesc">运用波特（Michael Porter）价值链框架，系统呈现AI在银行业的完整部署逻辑。辅助活动构成AI能力底座，主要活动是价值创造的直接载体，两者协同驱动利润边际提升。</div>
+    <div class="sline"></div>
+
+    <div class="vc-wrapper" style="position:relative;padding-right:62px;">
+
+      <!-- 利润边际：绝对定位，贯穿全高 -->
+      <div class="vc-margin" style="position:absolute;right:0;top:0;bottom:0;width:58px;">利润边际</div>
+
+      <!-- 辅助活动标签条 -->
+      <div style="background:var(--k5);border:1px solid var(--rule);font-size:0.6rem;font-weight:700;color:var(--k3);letter-spacing:0.1em;text-transform:uppercase;padding:0.28rem 0.75rem;margin-bottom:2px;">辅助活动（AI能力底座）</div>
+
+      <!-- 辅助活动4行 -->
+      <div style="display:flex;flex-direction:column;gap:1px;background:var(--rule);margin-bottom:2px;">
+        <div class="vc-sup-cell" style="background:#0C2D57;">
+          <strong>数据与技术基础设施</strong>
+          <span>统一数据湖 · 特征工程平台 · MLOps · 私有化云部署 · 数据脱敏与安全合规</span>
+        </div>
+        <div class="vc-sup-cell" style="background:#1A4A8A;">
+          <strong>AI算法研发与模型管理平台</strong>
+          <span>AutoML（AutoGluon / FLAML） · 深度学习框架 · LLM微调 · 模型监控 · A/B测试 · SHAP可解释性</span>
+        </div>
+        <div class="vc-sup-cell" style="background:#1068B0;">
+          <strong>人才管理与组织数字化建设</strong>
+          <span>数据科学家团队 · 业务翻译官 · AI伦理委员会 · 全员AI素养培训 · 敏捷迭代组织文化</span>
+        </div>
+        <div class="vc-sup-cell" style="background:#3A8BD4;">
+          <strong>监管合规体系与数据安全治理</strong>
+          <span>PBOC / 银保监合规 · 数据跨境（数据安全法） · 可解释AI（XAI） · 模型公平性审计 · 隐私计算</span>
+        </div>
+      </div>
+
+      <!-- 主要活动标签条 -->
+      <div style="background:var(--k5);border:1px solid var(--rule);border-top:3px solid var(--navy);font-size:0.6rem;font-weight:700;color:var(--k3);letter-spacing:0.1em;text-transform:uppercase;padding:0.28rem 0.75rem;margin-bottom:1px;">主要活动（价值创造主链）— 客户价值流向 ▶</div>
+
+      <!-- 主要活动5列 -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);">
+        <div class="vc-pri-cell">
+          <div class="vpc-head">①&nbsp;获客营销</div>
+          <div class="vpc-items">
+            <div class="vpc-item">营销响应预测模型</div>
+            <div class="vpc-item">精准客群智能定位</div>
+            <div class="vpc-item">渠道效果多维归因</div>
+            <div class="vpc-item">零样本新客群评估</div>
+          </div>
+          <div class="vpc-metric">AUC 0.886 · 响应率×3</div>
+        </div>
+        <div class="vc-pri-cell">
+          <div class="vpc-head">②&nbsp;信贷全程</div>
+          <div class="vpc-items">
+            <div class="vpc-item">贷前：申请信用评分</div>
+            <div class="vpc-item">贷中：行为监控预警</div>
+            <div class="vpc-item">贷后：智能催收策略</div>
+            <div class="vpc-item">反欺诈实时拦截</div>
+          </div>
+          <div class="vpc-metric">AUC 0.894 · NPL↓15%</div>
+        </div>
+        <div class="vc-pri-cell">
+          <div class="vpc-head">③&nbsp;存量经营</div>
+          <div class="vpc-items">
+            <div class="vpc-item">客户流失预警模型</div>
+            <div class="vpc-item">下一产品交叉推荐</div>
+            <div class="vpc-item">月活用户智能激活</div>
+            <div class="vpc-item">客户终身价值提升</div>
+          </div>
+          <div class="vpc-metric">CLV↑30% · 留存+18%</div>
+        </div>
+        <div class="vc-pri-cell">
+          <div class="vpc-head">④&nbsp;风险合规</div>
+          <div class="vpc-items">
+            <div class="vpc-item">反洗钱交易监测</div>
+            <div class="vpc-item">操作风险日志分析</div>
+            <div class="vpc-item">公平放贷合规审计</div>
+            <div class="vpc-item">SHAP可解释信用决策</div>
+          </div>
+          <div class="vpc-metric">误报↓60% · 成本↓40%</div>
+        </div>
+        <div class="vc-pri-cell">
+          <div class="vpc-head">⑤&nbsp;智慧运营</div>
+          <div class="vpc-items">
+            <div class="vpc-item">流动性头寸预测</div>
+            <div class="vpc-item">合同智能审查（NLP）</div>
+            <div class="vpc-item">渠道交易量预测</div>
+            <div class="vpc-item">网点智能排班优化</div>
+          </div>
+          <div class="vpc-metric">节省36万工时/年</div>
+        </div>
+      </div>
+
+      <!-- 流向箭头行 -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);margin-top:2px;">
+        <div class="vc-flow-arrow">⬆ 上游：获客成本</div>
+        <div class="vc-flow-arrow">⬆ 信用敞口管理</div>
+        <div class="vc-flow-arrow">⬆ 单客收益提升</div>
+        <div class="vc-flow-arrow">⬆ 合规风险压降</div>
+        <div class="vc-flow-arrow">⬆ 运营效率释放</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ S4 全球标杆 ══════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <div class="sb">
+    <div class="schapter">全球标杆对比</div>
+    <div class="stitle">三大行业标杆AI实践深度拆解</div>
+    <div class="sdesc">摩根大通代表"全栈AI转型"路径，美国银行代表"高科技·高触感"策略，彭博代表"数据护城河×专用大模型"差异化模式。三者提供了针对不同组织的可复制蓝图。</div>
+    <div class="sline"></div>
+
+    <div class="bench-grid">
+      <!-- 表头 -->
+      <div class="bg-dim-corner"></div>
+      <div class="bg-header">摩根大通<br><small>策略：全栈AI转型</small></div>
+      <div class="bg-header">美国银行<br><small>策略：高科技·高触感</small></div>
+      <div class="bg-header" style="border-right:none">彭博 / LSEG<br><small>策略：数据护城河×专用LLM</small></div>
+
+      <!-- 年度投入 -->
+      <div class="bg-dim">年度AI投入</div>
+      <div class="bg-cell"><span class="bg-metric">$20亿美元</span><br>占总科技预算约半数，AI被定义为"第二大业务线"</div>
+      <div class="bg-cell"><span class="bg-metric">$40亿美元</span><br>新技术专项，90%员工（19.3万人）已使用AI工具</div>
+      <div class="bg-cell" style="border-right:none"><span class="bg-metric">500亿参数</span><br>自研BloombergGPT，训练数据7000亿词例</div>
+
+      <!-- 核心成果 -->
+      <div class="bg-dim">核心量化成果</div>
+      <div class="bg-cell highlight">
+        · 年节省<span class="bg-metric"> $20亿 </span>运营成本<br>
+        · 合同审查从5天→<span class="bg-metric">秒级</span>，节省36万工时<br>
+        · 开发效率提升<span class="bg-metric">20%</span>
+      </div>
+      <div class="bg-cell highlight">
+        · Erica互动量<span class="bg-metric">25亿次</span>，月活2000万<br>
+        · 贷款审批<span class="bg-metric">5天→1天</span>，月处理量+30%<br>
+        · 欺诈检测效率提升<span class="bg-metric">300倍</span>
+      </div>
+      <div class="bg-cell highlight" style="border-right:none">
+        · 覆盖全球<span class="bg-metric">10,000家</span>公司财报摘要<br>
+        · 财报分析<span class="bg-metric">小时级→5分钟内</span><br>
+        · 视频处理规模<span class="bg-metric">13PB</span>
+      </div>
+
+      <!-- 核心工作流 -->
+      <div class="bg-dim">可复制核心工作流</div>
+      <div class="bg-cell">
+        <strong>① 多Agent投研系统（Ask David）</strong><br>
+        自然语言→规划节点→SQL/RAG/分析三路并行→反思节点→带引用答案<br><br>
+        <strong>② COIN合同智能（NLP）</strong><br>
+        OCR识别→无监督模式挖掘→有监督风险评分→人机协同审批
+      </div>
+      <div class="bg-cell">
+        <strong>① Erica对话AI（内部先行）</strong><br>
+        NLU意图识别→知识库+账户数据联合检索→个性化回复<br><br>
+        <strong>② AI理财顾问会议旅程</strong><br>
+        会前简报→会中实时转录→会后自动生成任务清单，每场节省4小时
+      </div>
+      <div class="bg-cell" style="border-right:none">
+        <strong>① ASKB智能体研究系统</strong><br>
+        NL查询→并行检索财报+新闻+研报+数据库→多文档合成→带溯源答案<br><br>
+        <strong>② 多模态视频智能平台</strong><br>
+        专用模型（ASR/人脸/场景）+VLM零样本推理+跨模态嵌入搜索
+      </div>
+
+      <!-- 核心技术 -->
+      <div class="bg-dim">核心AI技术栈</div>
+      <div class="bg-cell">
+        <span class="badge badge-navy">多Agent协作</span>&nbsp;
+        <span class="badge badge-blue">RAG检索增强</span>&nbsp;
+        <span class="badge badge-blue">LangGraph</span>&nbsp;
+        <span class="badge badge-red">NLP合同分析</span>&nbsp;
+        <span class="badge badge-green">实时ML流水线</span>
+      </div>
+      <div class="bg-cell">
+        <span class="badge badge-navy">对话式AI</span>&nbsp;
+        <span class="badge badge-blue">意图识别NLU</span>&nbsp;
+        <span class="badge badge-red">OCR+信贷ML</span>&nbsp;
+        <span class="badge badge-green">ASR语音转录</span>&nbsp;
+        <span class="badge badge-amber">人机协同</span>
+      </div>
+      <div class="bg-cell" style="border-right:none">
+        <span class="badge badge-navy">领域LLM预训练</span>&nbsp;
+        <span class="badge badge-blue">多模态融合</span>&nbsp;
+        <span class="badge badge-blue">VLM视觉语言</span>&nbsp;
+        <span class="badge badge-red">Text-to-SQL</span>&nbsp;
+        <span class="badge badge-green">Agentic系统</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S5 漏斗分析 ══════════════════════════════════════════════ -->
+<div class="slide" id="s4">
+  <div class="sb">
+    <div class="schapter">漏斗框架</div>
+    <div class="stitle">全球最佳实践 → 中国银行业落地路径</div>
+    <div class="sdesc">从全球视角聚焦至中国本土场景的五层漏斗分析。每一层代表一次筛选与转化——并非所有全球经验都可直接复制，关键在于识别可借鉴的共性规律，并结合中国监管与市场特征进行本土化适配。</div>
+    <div class="sline"></div>
+
+    <div class="funnel-layout">
+      <div>
+        <!-- 漏斗图 -->
+        <div style="display:flex;flex-direction:column;gap:3px;align-items:center;margin-bottom:1rem;">
+          <div style="width:100%;display:flex;align-items:center;gap:1rem;">
+            <div class="ftrap" style="flex:1;background:var(--navy);clip-path:polygon(0% 0%,100% 0%,96% 100%,4% 100%);">全球银行业AI最佳实践</div>
+            <div class="fkpi"><strong>全球视角</strong>摩根、彭博、高盛等头部机构已验证：AI是银行盈利的新核心驱动力</div>
+          </div>
+          <div style="width:100%;display:flex;align-items:center;gap:1rem;">
+            <div class="ftrap" style="flex:1;background:var(--navy2);clip-path:polygon(2% 0%,98% 0%,95% 100%,5% 100%);">美国市场标杆深度拆解</div>
+            <div class="fkpi"><strong>标杆筛选</strong>重点研究摩根大通（全栈AI）、美国银行（客户AI）、彭博（数据LLM）三种差异化路径</div>
+          </div>
+          <div style="width:100%;display:flex;align-items:center;gap:1rem;">
+            <div class="ftrap" style="flex:1;background:var(--blue);clip-path:polygon(4% 0%,96% 0%,93% 100%,7% 100%);">可迁移的共性规律与原则</div>
+            <div class="fkpi"><strong>经验提炼</strong>内部先行、数据为本、工具化封装、人机协同——四条跨市场通用原则</div>
+          </div>
+          <div style="width:100%;display:flex;align-items:center;gap:1rem;">
+            <div class="ftrap" style="flex:1;background:var(--blue2);clip-path:polygon(6% 0%,94% 0%,91% 100%,9% 100%);">中国市场特色适配与再设计</div>
+            <div class="fkpi"><strong>本土化</strong>数据主权合规、DeepSeek/Qwen替代方案、监管可解释性要求、移动生态数据整合</div>
+          </div>
+          <div style="width:100%;display:flex;align-items:center;gap:1rem;">
+            <div class="ftrap" style="flex:1;background:var(--amber);clip-path:polygon(8% 0%,92% 0%,88% 100%,12% 100%);">中国银行AI落地价值实现</div>
+            <div class="fkpi"><strong>价值锚定</strong>不良贷款率下降、获客成本压缩、合规效率提升——每个场景绑定可量化KPI</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-cards">
+        <div style="background:var(--navy);color:white;padding:1rem;margin-bottom:0.75rem;">
+          <div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">四条可迁移核心原则</div>
+          <div style="font-size:0.78rem;line-height:1.75;color:rgba(255,255,255,0.85);">
+            从三大标杆机构的实践中，提炼出可跨市场复制的四条共性成功规律：
+          </div>
+        </div>
+        <div class="ic">
+          <div class="ic-title">① 内部员工先行，再面向客户</div>
+          <div class="ic-body">美国银行Erica先做员工版（2年验证期），再推客户版。内部场景风险低、迭代快、积累样本，是AI产品化的最佳起点。</div>
+        </div>
+        <div class="ic">
+          <div class="ic-title">② 数据是真正护城河，模型是工具</div>
+          <div class="ic-body">彭博40年金融数据（FINPILE）才是BloombergGPT的核心壁垒，模型本身可被替代。中国银行的独有交易数据同样是真正的竞争资产。</div>
+        </div>
+        <div class="ic">
+          <div class="ic-title">③ 先工具化封装，再AI化</div>
+          <div class="ic-body">穆迪将核心能力封装为80+个原子工具（如"计算夏普比率"），Agent按需调用。中国银行需先定义"能力清单"再谈智能体。</div>
+        </div>
+        <div class="ic">
+          <div class="ic-title">④ 人机协同是必经阶段</div>
+          <div class="ic-body">在合规高度敏感的银行业，AI处理80%标准化，人工把关20%高风险决策。尝试一步到位的全自动往往导致监管风险。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S6 中国诊断（BCG矩阵）══════════════════════════════════════ -->
+<div class="slide" id="s5">
+  <div class="sb">
+    <div class="schapter">中国市场诊断</div>
+    <div class="stitle">中国银行业AI场景优先矩阵</div>
+    <div class="sdesc">以"AI技术就绪度"（数据质量、算法成熟度、工程能力）为X轴，"业务价值潜力"（规模、利润影响、战略重要性）为Y轴，对10大AI场景进行优先级排序，指导资源配置。气泡大小代表所需投入规模。</div>
+    <div class="sline"></div>
+
+    <div class="bcg-layout">
+      <div class="bcg-wrap">
+        <!-- Y轴标签 -->
+        <div class="bcg-axis-y">业务价值潜力 ↑ 高</div>
+        <!-- X轴标签 -->
+        <div class="bcg-axis-x">← 低 &nbsp;&nbsp; AI技术就绪度 &nbsp;&nbsp; 高 →</div>
+        <!-- X轴箭头线 -->
+        <div class="bcg-arrow-x"></div>
+        <!-- Y轴箭头线 -->
+        <div class="bcg-arrow-y"></div>
+
+        <div class="bcg-matrix-inner">
+          <!-- 象限背景 -->
+          <div class="bcg-quadrants">
+            <div class="bcg-q q1">
+              <div class="bcg-q-title">★ 重点突破</div>
+              <div class="bcg-q-sub">高价值·低就绪<br>→ 优先投资</div>
+            </div>
+            <div class="bcg-q q2">
+              <div class="bcg-q-title">✦ 快速推进</div>
+              <div class="bcg-q-sub">高价值·高就绪<br>→ 立即落地</div>
+            </div>
+            <div class="bcg-q q3">
+              <div class="bcg-q-title">◎ 战略观望</div>
+              <div class="bcg-q-sub">低价值·低就绪<br>→ 暂缓推进</div>
+            </div>
+            <div class="bcg-q q4">
+              <div class="bcg-q-title">● 保持维护</div>
+              <div class="bcg-q-sub">低价值·高就绪<br>→ 标准化即可</div>
+            </div>
+          </div>
+
+          <!-- 气泡层 -->
+          <div class="bcg-bubbles-layer">
+            <!-- 快速推进象限 (右上) -->
+            <div class="bubble" style="left:72%;top:18%;width:52px;height:52px;background:var(--blue);" title="信用卡反欺诈">反欺诈</div>
+            <div class="bubble" style="left:82%;top:35%;width:44px;height:44px;background:var(--blue2);" title="营销响应预测">营销<br>预测</div>
+            <div class="bubble" style="left:62%;top:30%;width:40px;height:40px;background:var(--navy);" title="智能客服机器人">智能<br>客服</div>
+
+            <!-- 重点突破象限 (左上) -->
+            <div class="bubble" style="left:22%;top:15%;width:60px;height:60px;background:var(--green);" title="多模态客户画像">多模态<br>画像</div>
+            <div class="bubble" style="left:12%;top:38%;width:50px;height:50px;background:#1A7A4A;" title="信贷全流程智能化">信贷<br>全程AI</div>
+            <div class="bubble" style="left:35%;top:22%;width:46px;height:46px;background:#2D9960;" title="供应链金融">供应链<br>金融</div>
+
+            <!-- 保持维护象限 (右下) -->
+            <div class="bubble" style="left:75%;top:72%;width:36px;height:36px;background:var(--k3);" title="文档OCR自动化">OCR<br>报告</div>
+            <div class="bubble" style="left:88%;top:62%;width:30px;height:30px;background:var(--k4);color:var(--k1);" title="基础报表生成">报表</div>
+
+            <!-- 战略观望象限 (左下) -->
+            <div class="bubble" style="left:18%;top:70%;width:42px;height:42px;background:var(--amber);" title="复杂衍生品AI定价">衍生品<br>定价</div>
+            <div class="bubble" style="left:38%;top:68%;width:36px;height:36px;background:#B7820A;" title="全自动投行研究">自动<br>投研</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 图例 -->
+      <div>
+        <div style="font-size:0.62rem;color:var(--k3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem;">场景说明</div>
+        <div class="bcg-legend">
+          <div class="bl-item">
+            <div class="bl-dot" style="background:var(--blue)"></div>
+            <div class="bl-text"><strong>信用卡反欺诈检测</strong><span>就绪度高·价值大·立即推进 | 欺诈检测效率↑300×</span></div>
+          </div>
+          <div class="bl-item">
+            <div class="bl-dot" style="background:var(--blue2)"></div>
+            <div class="bl-text"><strong>营销响应预测</strong><span>AUC 0.886 · 获客成本↓50%</span></div>
+          </div>
+          <div class="bl-item">
+            <div class="bl-dot" style="background:var(--navy)"></div>
+            <div class="bl-text"><strong>智能客服机器人</strong><span>IT呼叫量↓50% · 员工先行验证</span></div>
+          </div>
+          <div class="bl-item">
+            <div class="bl-dot" style="background:var(--green)"></div>
+            <div class="bl-text"><strong>多模态客户画像 ⭐</strong><span>交易+行为+文本融合 · 本报告核心专长</span></div>
+          </div>
+          <div class="bl-item">
+            <div class="bl-dot" style="background:#1A7A4A"></div>
+            <div class="bl-text"><strong>信贷全流程智能化</strong><span>贷前/中/后全链AI化 · AUC 0.894</span></div>
+          </div>
+          <div class="bl-item">
+            <div class="bl-dot" style="background:#2D9960"></div>
+            <div class="bl-text"><strong>供应链金融AI</strong><span>GNN图神经网络风险传导分析</span></div>
+          </div>
+          <div class="bl-item">
+            <div class="bl-dot" style="background:var(--amber)"></div>
+            <div class="bl-text"><strong>复杂衍生品AI定价</strong><span>数据稀缺·模型复杂·暂缓推进</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S7 机遇与挑战 ════════════════════════════════════════════ -->
+<div class="slide" id="s6">
+  <div class="sb">
+    <div class="schapter">机遇与挑战分析</div>
+    <div class="stitle">中国银行业AI：挑战、洞察与机遇画布</div>
+    <div class="sdesc">采用三栏式战略画布（Strategy Canvas）呈现中国银行业AI发展的结构性矛盾。左栏为客观存在的障碍，中栏为底层战略洞察，右栏为由此衍生的高价值机会窗口。</div>
+    <div class="sline"></div>
+
+    <div class="canvas-grid">
+      <!-- 挑战 -->
+      <div class="canvas-col challenge">
+        <div class="canvas-col-head">⚠ 结构性挑战</div>
+        <div class="canvas-item">
+          <div class="ci-num">1</div>
+          <div class="ci-text">
+            <h4>数据孤岛困局</h4>
+            <p>核心银行系统建设年代久远，交易数据、CRM数据、行为数据分属不同系统，缺乏统一特征工程平台，严重制约模型质量。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">2</div>
+          <div class="ci-text">
+            <h4>监管合规的复杂性</h4>
+            <p>人民银行、银保监、证监会三方叠加监管，数据跨境受《数据安全法》严格约束，模型可解释性为信贷决策必要条件。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">3</div>
+          <div class="ci-text">
+            <h4>场景定义能力缺失</h4>
+            <p>技术团队强，但业务翻译能力弱。常见困境：拥有数据却找不到清晰业务问题，或有AI方案却无法对齐业务KPI，"AI找不到落脚点"。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">4</div>
+          <div class="ci-text">
+            <h4>黑盒模型监管阻力</h4>
+            <p>深度学习黑盒模型在信贷场景面临监管质疑，SHAP、WoE评分卡等白盒解释方案是头部银行已标配但中小银行仍缺失的能力。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">5</div>
+          <div class="ci-text">
+            <h4>遗留系统整合壁垒</h4>
+            <p>核心银行系统（CBS）建设跨越数十年，技术栈割裂，AI模型嵌入生产流程面临接口老旧、数据格式不统一、改造成本高等工程壁垒。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 洞察 -->
+      <div class="canvas-col insight">
+        <div class="canvas-col-head">◆ 底层战略洞察</div>
+        <div class="canvas-item">
+          <div class="ci-num">A</div>
+          <div class="ci-text">
+            <h4>数据密度全球领先</h4>
+            <p>中国移动支付渗透率超85%，微信/支付宝行为数据、电商消费记录构成全球密度最高的金融行为数据集，是独特竞争优势。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">B</div>
+          <div class="ci-text">
+            <h4>监管倒逼标准化</h4>
+            <p>严格的监管要求反而推动AI应用走向规范——可解释性、公平性、隐私计算等能力成为行业标配，形成高质量的技术壁垒。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">C</div>
+          <div class="ci-text">
+            <h4>国产LLM生态成熟</h4>
+            <p>DeepSeek、Qwen、百度文心等国产基础模型已达世界水平，私有化部署实现数据主权，彻底解决跨境合规顾虑。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">D</div>
+          <div class="ci-text">
+            <h4>场景定义是真正稀缺</h4>
+            <p>中国不缺算法工程师，缺的是同时理解业务逻辑与数据科学、能将银行痛点转化为AI命题的"双语人才"。这正是核心差异化价值。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">E</div>
+          <div class="ci-text">
+            <h4>AutoML降低技术门槛</h4>
+            <p>AutoGluon、FLAML等AutoML框架使不具备顶尖ML团队的中小银行也能快速构建高质量模型——技术民主化正在打开更广泛的AI落地空间。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 机遇 -->
+      <div class="canvas-col opp">
+        <div class="canvas-col-head">✦ 高价值机会窗口</div>
+        <div class="canvas-item">
+          <div class="ci-num">1</div>
+          <div class="ci-text">
+            <h4>移动生态多模态画像</h4>
+            <p>融合微信支付行为、APP使用序列、地理位置与交易流水，构建中国特色多模态客户画像——精准度远超传统征信维度。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">2</div>
+          <div class="ci-text">
+            <h4>农村与小微普惠金融</h4>
+            <p>3亿+征信空白人群（小微企业主、农村居民）可通过替代数据（电商记录、水电缴费）建立AI信用评分，开辟蓝海市场。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">3</div>
+          <div class="ci-text">
+            <h4>供应链金融智能化</h4>
+            <p>中国制造业供应链网络数据密集，图神经网络（GNN）可建模风险传导路径，为核心企业上下游提供精准授信，是对公业务新增长极。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">4</div>
+          <div class="ci-text">
+            <h4>国产LLM驱动合规AI</h4>
+            <p>将DeepSeek等私有化部署LLM接入监管文件检索、合同智能审查、反洗钱预警等场景，在数据主权框架内实现媲美摩根大通COIN的效果。</p>
+          </div>
+        </div>
+        <div class="canvas-item">
+          <div class="ci-num">5</div>
+          <div class="ci-text">
+            <h4>时序智能赋能流动性管理</h4>
+            <p>AutoGluon TimeSeries结合Chronos-Bolt零样本预测，精准预测每日存取款规模，降低资金头寸预测误差30%，直接压降银行资金成本——这是技术门槛低、价值立竿见影的典型场景。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S8 价值量化 ══════════════════════════════════════════════ -->
+<div class="slide" id="s7">
+  <div class="sb">
+    <div class="schapter">AI价值量化框架</div>
+    <div class="stitle">可量化的AI业务价值：数据说话</div>
+    <div class="sdesc">AI价值的说服力来自可验证的量化指标，而非定性描述。以下框架将AI价值分解为三个维度——收入提升、成本压降、风险压降，每项均有基准数据支撑，可直接用于银行内部项目立项。</div>
+    <div class="sline"></div>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">信贷违约预测AUC</div>
+        <div class="kpi-val red">0.894</div>
+        <div class="kpi-unit">vs 传统评分卡 ~0.72<br>直接影响：不良贷款率↓15–25%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">摩根大通年度AI节省</div>
+        <div class="kpi-val navy">$20亿</div>
+        <div class="kpi-unit">覆盖合规、运营、研究等全链路<br>年度专项AI技术投入同等规模</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">贷款审批周期压缩</div>
+        <div class="kpi-val green">80%</div>
+        <div class="kpi-unit">5个工作日 → 1日内自动审批<br>月处理量同步提升30%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">反欺诈检测效率提升</div>
+        <div class="kpi-val amber">300×</div>
+        <div class="kpi-unit">误报率大幅下降<br>合规审查人力成本↓40%</div>
+      </div>
+    </div>
+
+    <table class="quant-table">
+      <thead>
+        <tr>
+          <th style="width:130px">AI场景</th>
+          <th>业务痛点</th>
+          <th>AI解决方案</th>
+          <th style="width:160px">量化成果</th>
+          <th style="width:100px">价值维度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="qscenario">信贷违约预测</div></td>
+          <td>传统评分卡AUC约0.72，高误拒率导致优质客户流失</td>
+          <td>AutoGluon集成模型 + 行为特征工程 + 时序变量</td>
+          <td><span class="qmetric">AUC 0.894 · NPL↓15–25%</span></td>
+          <td><span class="badge badge-red">风险压降</span></td>
+        </tr>
+        <tr>
+          <td><div class="qscenario">贷款审批自动化</div></td>
+          <td>人工审批5个工作日，合规文件录入耗时最长</td>
+          <td>OCR信息提取 + ML信用评分 + 规则引擎分级审批</td>
+          <td><span class="qmetric">5天→1天 · 月量+30%</span></td>
+          <td><span class="badge badge-blue">效率提升</span></td>
+        </tr>
+        <tr>
+          <td><div class="qscenario">实时欺诈检测</div></td>
+          <td>基于规则引擎，误报率高，欺诈漏报风险大</td>
+          <td>用户行为特征 + XGBoost实时打分 + 持续迭代训练</td>
+          <td><span class="qmetric">效率↑300× · 误报↓60%</span></td>
+          <td><span class="badge badge-red">风险压降</span></td>
+        </tr>
+        <tr>
+          <td><div class="qscenario">合同智能审查</div></td>
+          <td>律师和信贷员人工审阅合同，年均耗费36万工时</td>
+          <td>NLP条款抽取 + 风险词典 + 异常标记 + 人工复核</td>
+          <td><span class="qmetric">节省36万工时 · 秒级输出</span></td>
+          <td><span class="badge badge-blue">效率提升</span></td>
+        </tr>
+        <tr>
+          <td><div class="qscenario">精准营销响应</div></td>
+          <td>广撒网式营销，响应率约2%，资源严重浪费</td>
+          <td>AutoGluon营销响应模型 + 增量提升（Uplift）建模</td>
+          <td><span class="qmetric">AUC 0.886 · 响应率×3–5</span></td>
+          <td><span class="badge badge-green">收入提升</span></td>
+        </tr>
+        <tr>
+          <td><div class="qscenario">反洗钱监测</div></td>
+          <td>规则系统误报率极高，人工核查负担沉重</td>
+          <td>GNN图神经网络建模交易网络 + 异常模式识别</td>
+          <td><span class="qmetric">处理周期↓50% · 成本↓40%</span></td>
+          <td><span class="badge badge-red">风险压降</span></td>
+        </tr>
+        <tr>
+          <td><div class="qscenario">流动性预测</div></td>
+          <td>手工头寸预测频率低、精度差，资金成本高企</td>
+          <td>AutoGluon TimeSeries + Chronos-Bolt 零样本预测</td>
+          <td><span class="qmetric">预测误差↓30% · 资金成本节省</span></td>
+          <td><span class="badge badge-blue">效率提升</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+</div><!-- /main -->
+
+<!-- ═ 底部工具栏 ══════════════════════════════════════════════════ -->
+<div id="footer">
+  <div class="f-left">廖启佳 · University of Liverpool · AI赋能金融银行业战略洞察</div>
+  <div class="f-dots" id="dots"></div>
+  <div class="f-nav">
+    <button class="nbtn" id="prevBtn" onclick="goTo(cur-1)">◀</button>
+    <button class="nbtn" id="nextBtn" onclick="goTo(cur+1)">▶</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 8;
+let cur = 0;
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const tabs   = Array.from(document.querySelectorAll('.htab'));
+const dotsEl = document.getElementById('dots');
+const hnum   = document.getElementById('hnum');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+// 建立圆点
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n) {
+  if (n < 0 || n >= TOTAL) return;
+  slides[cur].classList.remove('active');
+  tabs[cur].classList.remove('active');
+  document.querySelectorAll('.dot')[cur].classList.remove('active');
+  cur = n;
+  slides[cur].classList.add('active');
+  tabs[cur].classList.add('active');
+  document.querySelectorAll('.dot')[cur].classList.add('active');
+  hnum.textContent = (cur + 1) + ' / ' + TOTAL;
+  prevBtn.disabled = cur === 0;
+  nextBtn.disabled = cur === TOTAL - 1;
+  // 滚动到顶部
+  slides[cur].scrollTop = 0;
+  // 确保tab可见
+  tabs[cur].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+}
+
+// 键盘导航
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(cur + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(cur - 1);
+  if (e.key === 'Home') goTo(0);
+  if (e.key === 'End')  goTo(TOTAL - 1);
+});
+
+// 初始化
+goTo(0);
+</script>
+</body>
+</html>
